@@ -32,15 +32,12 @@ build_and_push_main:
         echo "DEVNET_OVERRIDES="
         echo "VAULTS_API_BASE_PATH=https://stvaults-api.lido.fi"
         echo "CSP_TRUSTED_HOSTS=$CSP_TRUSTED_HOSTS_MAIN"
-        echo "CSP_REPORT_ONLY=true"
-        echo "CSP_REPORT_URI=https://stvaults.lido.fi/api/csp-report"
+        echo "CSP_REPORT_ONLY=false"
         echo "ENABLE_QA_HELPERS=false"
         echo "RATE_LIMIT=$RATE_LIMIT_MAIN"
         echo "RATE_LIMIT_TIME_FRAME=$RATE_LIMIT_TIME_FRAME_MAIN"
-        echo "MATOMO_URL="
         echo "WALLETCONNECT_PROJECT_ID=$WALLETCONNECT_PROJECT_ID_MAIN"
         echo "EL_RPC_URLS_1=$EL_RPC_URLS_1_MAIN"
-        echo "PREFILL_UNSAFE_EL_RPC_URLS_1="
       } > .env
     - buildah bud -f Dockerfile -t "$IMAGE_NAME:main-latest" -t "$IMAGE_NAME:$MAIN_SHA_TAG" .
     - buildah push "$IMAGE_NAME:main-latest"
@@ -68,14 +65,11 @@ build_and_push_staging:
         echo "VAULTS_API_BASE_PATH=https://stvaults-api-hoodi.testnet.fi"
         echo "CSP_TRUSTED_HOSTS=$CSP_TRUSTED_HOSTS_STAGING"
         echo "CSP_REPORT_ONLY=false"
-        echo "CSP_REPORT_URI="
         echo "ENABLE_QA_HELPERS=false"
         echo "RATE_LIMIT=$RATE_LIMIT_MAIN"
         echo "RATE_LIMIT_TIME_FRAME=$RATE_LIMIT_TIME_FRAME_MAIN"
-        echo "MATOMO_URL="
         echo "WALLETCONNECT_PROJECT_ID=$WALLETCONNECT_PROJECT_ID_STAGING"
         echo "EL_RPC_URLS_560048=$EL_RPC_URLS_560048_STAGING"
-        echo "PREFILL_UNSAFE_EL_RPC_URLS_560048="
       } > .env
     - buildah bud -f Dockerfile -t "$IMAGE_NAME:staging-latest" -t "$IMAGE_NAME:staging" -t "$IMAGE_NAME:$STAGING_SHA_TAG" .
     - buildah push "$IMAGE_NAME:staging-latest"
