@@ -10,10 +10,14 @@ import {
 import type { CreateVaultSchema } from '../types';
 import type { TransactionResponse } from 'modules/web3';
 import { createVaultSchema } from './validation';
+import {
+  HARD_CODED_NODE_OPERATOR,
+  HARD_CODED_NODE_OPERATOR_MANAGER,
+} from './constants';
 
 export const schemaToTx = (unparsedValues: CreateVaultSchema) => {
   const values = createVaultSchema.parse(unparsedValues);
-  const { confirmExpiry, feeRate, nodeOperatorManager, nodeOperator } = values;
+  const { confirmExpiry, feeRate } = values;
   const confirmExpiryFormatted = BigInt(confirmExpiry * 60 * 60);
   const nodeOperatorFeeRateFormatted = BigInt(
     Math.floor((feeRate * VAULT_TOTAL_BASIS_POINTS) / 100),
@@ -28,8 +32,8 @@ export const schemaToTx = (unparsedValues: CreateVaultSchema) => {
       functionName: 'createVaultWithDashboard',
       args: [
         defaultAdmin.value,
-        nodeOperator,
-        nodeOperatorManager,
+        HARD_CODED_NODE_OPERATOR,
+        HARD_CODED_NODE_OPERATOR_MANAGER,
         nodeOperatorFeeRateFormatted,
         confirmExpiryFormatted,
         restAdmins.map((admin) => ({

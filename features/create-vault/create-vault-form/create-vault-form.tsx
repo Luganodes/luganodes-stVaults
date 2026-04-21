@@ -18,6 +18,10 @@ import {
 
 import { createVaultSchema } from './validation';
 import { useCreateVault } from './use-create-vault';
+import {
+  HARD_CODED_NODE_OPERATOR,
+  HARD_CODED_NODE_OPERATOR_MANAGER,
+} from './constants';
 
 import { MainSettings } from './stages/main-settings';
 import { Confirmation } from './stages/confirmation';
@@ -36,9 +40,9 @@ export const CreateVaultForm: FC<PropsWithChildren> = () => {
   const formObject = useForm<CreateVaultFormValues, unknown, CreateVaultSchema>(
     {
       defaultValues: {
-        nodeOperator: '',
+        nodeOperator: HARD_CODED_NODE_OPERATOR,
         vaultOwner: [{ value: '' }],
-        nodeOperatorManager: '',
+        nodeOperatorManager: HARD_CODED_NODE_OPERATOR_MANAGER,
         feeRate: undefined,
         confirmExpiry: '36',
         acceptTerms: false,
@@ -60,7 +64,11 @@ export const CreateVaultForm: FC<PropsWithChildren> = () => {
 
   const onSubmit = useCallback(
     async (data: CreateVaultSchema): Promise<boolean> => {
-      const { success } = await createVault(data);
+      const { success } = await createVault({
+        ...data,
+        nodeOperator: HARD_CODED_NODE_OPERATOR,
+        nodeOperatorManager: HARD_CODED_NODE_OPERATOR_MANAGER,
+      });
       await queryClient.refetchQueries(
         { queryKey: vaultListQueryKeys().vaultsListBase },
         { cancelRefetch: true, throwOnError: false },
