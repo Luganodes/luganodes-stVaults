@@ -6,7 +6,7 @@ import { config } from 'config';
 import { CookieText, CookieWrapper } from './styles';
 
 const { rootOrigin } = config;
-const link = `${rootOrigin}/privacy-notice`;
+const link = `${rootOrigin}/privacy-policy`;
 
 export const CookieLess = memo(() => {
   return (

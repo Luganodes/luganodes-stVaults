@@ -1,7 +1,7 @@
 {
-  "name": "Lido stVaults Widget",
-  "short_name": "Lido",
-  "description": "Lido is the liquid staking solution for Ethereum.",
+  "name": "Luganodes stVaults",
+  "short_name": "Luganodes",
+  "description": "Institutional ETH staking vaults operated by Luganodes, built on Lido v3.",
   "iconPath": "favicon-1080x1080.svg",
   "icons": [
     {

@@ -830,6 +830,6 @@ export const vaultTexts = {
       stETH: 'stETH',
       wstETH: 'wstETH',
     },
-    pageTitle: '| stVaults | Lido',
+    pageTitle: '| stVaults | Luganodes',
   },
 } as const;

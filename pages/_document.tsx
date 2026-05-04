@@ -51,11 +51,11 @@ export default class MyDocument extends Document {
 
   // TODO: add meta title and description
   get metaTitle(): string {
-    return 'stVaults | Lido';
+    return 'stVaults | Luganodes';
   }
 
   get metaDescription(): string {
-    return 'stVaults are an open platform for creating custom vaults powered by stETH. The stVaults Web UI enables creating and managing vaults, and monitoring performance and health metrics.';
+    return 'Institutional ETH staking vaults operated by Luganodes, built on Lido v3 stVaults';
   }
 
   get metaPreviewImgUrl(): string {
@@ -120,8 +120,8 @@ export default class MyDocument extends Document {
           <meta name="twitter:title" content={this.metaTitle} />
           <meta name="twitter:description" content={this.metaDescription} />
           <meta name="twitter:image:src" content={this.metaPreviewImgUrl} />
-          <meta name="twitter:site" content="@lidofinance" />
-          <meta name="twitter:creator" content="@lomashuk" />
+          <meta name="twitter:site" content="@luganodes" />
+          <meta name="twitter:creator" content="@luganodes" />
           <meta name="description" content={this.metaDescription} />
           <meta name="currentChain" content={String(config.defaultChain)} />
           <Fonts />

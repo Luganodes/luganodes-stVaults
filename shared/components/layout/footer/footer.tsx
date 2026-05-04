@@ -39,13 +39,12 @@ const getVersionInfo = () => {
 
 const { label, link } = getVersionInfo();
 
-const termsOfUseLink = `${config.rootOrigin}/terms-of-use`;
-const privacyNoticeLink = `${config.rootOrigin}/privacy-notice`;
+const termsOfUseLink = `${config.rootOrigin}/terms-of-service`;
+const privacyNoticeLink = `${config.rootOrigin}/privacy-policy`;
 
 export const Footer: FC = () => {
   return (
     <FooterStyle size="full" forwardedAs="footer">
-      <LogoLidoStyle />
       <FooterLink data-testid="termsOfUse" href={termsOfUseLink}>
         Terms of Use
       </FooterLink>
