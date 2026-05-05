@@ -6,8 +6,7 @@ export const Container = styled.div<{ $active: boolean }>`
   display: none;
 
   svg path {
-    stroke: ${({ $active }) =>
-      $active ? `var(--lido-color-primary)` : `var(--lido-color-secondary)`};
+    stroke: var(--lido-color-secondary);
   }
 
   @media ${devicesHeaderMedia.mobile} {

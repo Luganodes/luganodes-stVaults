@@ -12,4 +12,18 @@ export const CookieText = styled(Text)`
   line-height: 20px;
   text-align: center;
   text-wrap-style: pretty;
+
+  a {
+    color: #be1e2e;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:visited {
+      color: #be1e2e;
+    }
+
+    &:hover {
+      color: #d42836;
+    }
+  }
 `;

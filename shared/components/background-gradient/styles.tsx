@@ -15,7 +15,8 @@ export const BackgroundGradientSvgStyle = styled.svg<{
 `;
 
 export const BackgroundGradientStartStyle = styled.stop`
-  stop-color: var(--lido-color-primary);
+  /* Luganodes brand red (logo mark) — replaces Lido primary blue in viewport glow */
+  stop-color: #be1e2e;
 `;
 
 export const BackgroundGradientStopStyle = styled.stop`

@@ -35,8 +35,7 @@ export const NavLink = styled.span<{ active: boolean }>`
   }
 
   svg {
-    fill: ${({ active }) =>
-      active ? `var(--lido-color-primary)` : `var(--lido-color-secondary)`};
+    fill: var(--lido-color-secondary);
   }
 
   @media ${devicesHeaderMedia.mobile} {

@@ -35,29 +35,30 @@ export const FooterLink = styled(Link)<FooterLinkProps>`
   align-items: center;
   line-height: 20px;
   vertical-align: middle;
-  color: var(--lido-color-textSecondary);
+  color: #be1e2e;
   font-size: ${({ theme }) => theme.fontSizesMap.xxs}px;
   font-weight: 400;
 
   ${({ $marginRight }) => ($marginRight ? `margin-right:${$marginRight}` : '')};
 
   &:visited {
-    color: var(--lido-color-textSecondary);
+    color: #be1e2e;
     &:hover {
-      color: var(--lido-color-text);
+      color: #d42836;
       opacity: 1;
       svg {
         path {
-          fill: var(--lido-color-text);
+          fill: #d42836;
         }
       }
     }
   }
 
   &:hover {
+    color: #d42836;
     svg {
       path {
-        color: var(--lido-color-primaryHover);
+        fill: #d42836;
       }
     }
   }
@@ -104,6 +105,6 @@ export const ExternalLinkIconFooter = styled(ExternalLinkIcon).attrs({
   height: 20px;
   box-sizing: border-box;
   path {
-    fill: var(--lido-color-textSecondary);
+    fill: currentColor;
   }
 `;

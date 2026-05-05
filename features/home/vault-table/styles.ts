@@ -64,8 +64,32 @@ export const TableStyled = styled(Table)`
   position: relative;
   width: 100%;
   border-radius: ${({ theme }) => theme.borderRadiusesMap.xl}px;
-  background-color: var(--lido-color-foreground);
   overflow: clip;
+  isolation: isolate;
+
+  ${({ theme }) =>
+    theme.name === 'dark'
+      ? css`
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow:
+            0 4px 24px rgba(0, 0, 0, 0.35),
+            inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        `
+      : css`
+          background: rgba(255, 255, 255, 0.42);
+          border: 1px solid rgba(255, 255, 255, 0.65);
+          box-shadow:
+            0 4px 24px rgba(15, 22, 36, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        `}
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  thead tr {
+    background: transparent;
+  }
 `;
 
 export const TableBody = styled(Tbody)`
@@ -77,6 +101,12 @@ export const TableHeaderCell = styled(Th)`
   text-align: right;
   border-top: 0;
   font-size: ${({ theme }) => theme.fontSizesMap.xxs}px;
+  background: transparent;
+  border-bottom: 1px solid
+    ${({ theme }) =>
+      theme.name === 'dark'
+        ? 'rgba(255, 255, 255, 0.08)'
+        : 'rgba(15, 22, 36, 0.08)'};
 
   &:first-child {
     text-align: left;
@@ -105,13 +135,16 @@ export const TableRow = styled(Tr)`
       cursor: pointer;
       &:hover {
         background-color: ${theme.name === 'light'
-          ? '#edeff3'
-          : 'var(--lido-color-accentBorder)'};
+          ? 'rgba(255, 255, 255, 0.55)'
+          : 'rgba(255, 255, 255, 0.08)'};
       }
     `}
 
   &:has(td):nth-child(odd):not(:hover) {
-    background-color: var(--custom-background-secondary);
+    background-color: ${({ theme }) =>
+      theme.name === 'dark'
+        ? 'rgba(255, 255, 255, 0.03)'
+        : 'rgba(255, 255, 255, 0.22)'};
   }
 
   @media ${devicesHeaderMedia.mobile} {
@@ -129,8 +162,7 @@ export const TableRow = styled(Tr)`
 
 export const SpacerRow = styled(Tr).attrs({ ariaHidden: true })`
   height: 128px;
-  background-color: ${({ theme }) =>
-    theme.name === 'light' ? `#F7F9FB` : `rgba(0, 0, 0, 0.2)`};
+  background-color: transparent;
   & > * {
     opacity: 0;
     pointer-events: none;
@@ -147,12 +179,15 @@ export const NonTableRow = styled(Tr)<{ overlay?: boolean }>`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: ${({ overlay, theme }) =>
-    overlay
-      ? theme.name === 'light'
-        ? `rgba(255, 255, 255, 0.8)`
-        : `rgba(0, 0, 0, 0.2)`
-      : 'unset'};
+  ${({ overlay, theme }) =>
+    overlay &&
+    css`
+      background-color: ${theme.name === 'light'
+        ? 'rgba(255, 255, 255, 0.52)'
+        : 'rgba(18, 18, 24, 0.42)'};
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    `}
 
   & > td {
     display: flex;
