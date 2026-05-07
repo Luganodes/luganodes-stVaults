@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 /** ~14px cap height; viewBox 862×150. Sizing lives here only — do not set width/height on the SVG in JSX. */
-const LOGO_MAX_W = (14 * 862) / 150;
+const LOGO_MAX_W = (24 * 862) / 150;
 
 export const LogoSvgFrame = styled.span`
   display: inline-block;

@@ -10,13 +10,7 @@ const homeRoutes: NavigationRoutes[] = [
     path: appPaths.myVaults,
     icon: 'mosaic',
     exact: true,
-  },
-  {
-    title: 'All Vaults',
-    path: appPaths.vaults.all,
-    icon: 'stake',
-    exact: true,
-  },
+  }
 ];
 
 export const RootNavigation = () => {

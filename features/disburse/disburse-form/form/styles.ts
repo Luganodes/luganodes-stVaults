@@ -1,5 +1,7 @@
 import styled from 'styled-components';
 
+import { glassSurfaceCss } from 'styles/glass-surface';
+
 export const FormContainer = styled.section`
   display: flex;
   flex-direction: column;
@@ -13,6 +15,7 @@ export const FormContainer = styled.section`
   margin: 0;
   padding: 32px;
   box-shadow: none;
-  background: var(--lido-color-foreground);
   color: var(--lido-color-textSecondary);
+  overflow: clip;
+  ${glassSurfaceCss};
 `;

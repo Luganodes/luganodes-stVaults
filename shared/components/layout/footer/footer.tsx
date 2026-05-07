@@ -57,9 +57,9 @@ export const Footer: FC = () => {
         Privacy Notice
       </FooterLink>
       <LinkToIpfs />
-      <Version data-testid="appVersion" href={link}>
+      {/* <Version data-testid="appVersion" href={link}>
         {label}
-      </Version>
+      </Version> */}
       <FooterDivider />
     </FooterStyle>
   );

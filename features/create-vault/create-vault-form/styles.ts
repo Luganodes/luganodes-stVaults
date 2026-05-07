@@ -2,12 +2,15 @@ import styled from 'styled-components';
 import { Block, Button, H2 } from '@lidofinance/lido-ui';
 
 import { devicesHeaderMedia } from 'styles/global';
+import { glassSurfaceCss } from 'styles/glass-surface';
 
 export const FormBlock = styled(Block)`
   display: flex;
   flex-direction: column;
   align-items: start;
   width: 100%;
+  overflow: clip;
+  ${glassSurfaceCss};
 `;
 
 export const FormSubtitle = styled.span`

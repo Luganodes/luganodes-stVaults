@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import { H2, Block } from '@lidofinance/lido-ui';
 
 import { devicesHeaderMedia } from 'styles/global';
+import { glassSurfaceCss } from 'styles/glass-surface';
 
 export const VaultAddressesWrapper = styled(Block)`
   display: flex;
@@ -10,7 +11,9 @@ export const VaultAddressesWrapper = styled(Block)`
   width: 100%;
   margin: 28px auto 0;
   padding: ${({ theme }) => theme.spaceMap.xxl}px;
-  border-radius: 20px;
+  border-radius: ${({ theme }) => theme.borderRadiusesMap.xl}px;
+  overflow: clip;
+  ${glassSurfaceCss};
 
   @media ${devicesHeaderMedia.tablet} {
     padding: ${({ theme }) => theme.spaceMap.md}px;

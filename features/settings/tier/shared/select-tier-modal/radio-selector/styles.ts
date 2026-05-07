@@ -1,6 +1,8 @@
 import styled, { css } from 'styled-components';
 import { Check } from '@lidofinance/lido-ui';
 
+import { glassSurfaceCss } from 'styles/glass-surface';
+
 export const CheckStyled = styled(Check)`
   display: none;
   fill: ${({ theme }) => theme.colors.background};
@@ -18,8 +20,9 @@ const tierSelectorStyles = css`
   align-items: center;
   padding: ${({ theme }) => theme.spaceMap.md}px;
   border-radius: 10px;
-  background-color: ${({ theme }) => theme.colors.foreground};
   margin-bottom: ${({ theme }) => theme.spaceMap.md}px;
+  overflow: clip;
+  ${glassSurfaceCss};
 
   &:last-child {
     margin-bottom: 0;
@@ -34,11 +37,21 @@ export const SelectorLabel = styled.label`
   ${tierSelectorStyles};
 
   &:hover {
-    background-color: ${({ theme }) => theme.colors.backgroundSecondary};
+    background: ${({ theme }) =>
+      theme.name === 'dark'
+        ? 'rgba(255, 255, 255, 0.08)'
+        : 'rgba(255, 255, 255, 0.55)'};
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
   &:has(input[type='radio']:checked) {
-    background-color: ${({ theme }) => theme.colors.backgroundSecondary};
+    background: ${({ theme }) =>
+      theme.name === 'dark'
+        ? 'rgba(255, 255, 255, 0.06)'
+        : 'rgba(255, 255, 255, 0.55)'};
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 
     & > svg {
       display: inline-flex;

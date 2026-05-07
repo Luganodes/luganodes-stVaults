@@ -11,11 +11,11 @@ const trackAllVaultsPageEvent = () => {
 };
 
 export const BackAllVaults = () => (
-  <AllVaults onClick={trackAllVaultsPageEvent} href={appPaths.vaults.all}>
+  <AllVaults onClick={trackAllVaultsPageEvent} href={'/'}>
     <ArrowBackStyled />
     &nbsp;
     <Text size="xxs" strong>
-      All vaults
+      Go back
     </Text>
   </AllVaults>
 );

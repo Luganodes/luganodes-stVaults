@@ -11,13 +11,15 @@ export const ItemWrapper = styled.div`
   width: 100%;
   padding: ${({ theme }) => theme.spaceMap.md}px;
   border-radius: ${({ theme }) => theme.borderRadiusesMap.lg}px;
-  background-color: 'transparent';
+  background-color: transparent;
   cursor: pointer;
-  transition: background-color 0.1s ease;
+  transition: background-color 0.15s ease;
 
   &:hover {
     background-color: ${({ theme }) =>
-      theme.name === 'dark' ? '#2F2F36' : theme.colors.background};
+      theme.name === 'dark'
+        ? 'rgba(255, 255, 255, 0.06)'
+        : 'rgba(255, 255, 255, 0.28)'};
   }
 
   @media ${devicesHeaderMedia.tablet} {

@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 
 import { devicesHeaderMedia } from 'styles/global';
+import { glassSurfaceCss } from 'styles/glass-surface';
 
 export const PermissionContainer = styled.article`
   display: flex;
@@ -10,7 +11,8 @@ export const PermissionContainer = styled.article`
 
 export const PermissionBlock = styled.div`
   border-radius: ${({ theme }) => theme.borderRadiusesMap.xl}px;
-  border: 1px solid ${({ theme }) => theme.colors.border};
+  overflow: clip;
+  ${glassSurfaceCss};
 `;
 
 export const PermissionRoleWrapper = styled.div<{

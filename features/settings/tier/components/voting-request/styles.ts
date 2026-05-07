@@ -1,11 +1,14 @@
 import styled from 'styled-components';
 import { Button } from '@lidofinance/lido-ui';
 
+import { glassSurfaceCss } from 'styles/glass-surface';
+
 export const RequestWrapper = styled.div`
   display: flex;
   flex-direction: column;
   border-radius: 16px;
-  background-color: ${({ theme }) => theme.colors.foreground};
+  overflow: clip;
+  ${glassSurfaceCss};
 `;
 
 export const HeadingSection = styled.section`

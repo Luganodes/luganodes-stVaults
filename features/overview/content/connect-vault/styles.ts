@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import { Heading, Block } from '@lidofinance/lido-ui';
 import { devicesHeaderMedia } from 'styles/global';
+import { glassSurfaceCss } from 'styles/glass-surface';
 
 export const Title = styled(Heading)`
   font-size: ${({ theme }) => theme.fontSizesMap.xl}px;
@@ -15,7 +16,9 @@ export const Wrapper = styled(Block)`
   gap: ${({ theme }) => theme.spaceMap.lg}px;
   width: 100%;
   padding: ${({ theme }) => theme.spaceMap.xl}px;
-  background-color: ${({ theme }) => theme.colors.foreground};
+  overflow: clip;
+  border-radius: ${({ theme }) => theme.borderRadiusesMap.lg}px;
+  ${glassSurfaceCss};
 
   @media ${devicesHeaderMedia.tablet} {
     padding: ${({ theme }) => theme.spaceMap.md}px;
