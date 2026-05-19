@@ -1,4 +1,4 @@
-# stVaults Widget
+# stVaults Widget | Luganodes
 
 ### Prerequisites
 
