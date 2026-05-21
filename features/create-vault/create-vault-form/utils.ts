@@ -10,10 +10,7 @@ import {
 import type { CreateVaultSchema } from '../types';
 import type { TransactionResponse } from 'modules/web3';
 import { createVaultSchema } from './validation';
-import {
-  HARD_CODED_NODE_OPERATOR,
-  HARD_CODED_NODE_OPERATOR_MANAGER,
-} from './constants';
+import { HARD_CODED_NODE_OPERATOR } from './constants';
 
 export const schemaToTx = (unparsedValues: CreateVaultSchema) => {
   const values = createVaultSchema.parse(unparsedValues);
@@ -33,7 +30,7 @@ export const schemaToTx = (unparsedValues: CreateVaultSchema) => {
       args: [
         defaultAdmin.value,
         HARD_CODED_NODE_OPERATOR,
-        HARD_CODED_NODE_OPERATOR_MANAGER,
+        values.nodeOperatorManager,
         nodeOperatorFeeRateFormatted,
         confirmExpiryFormatted,
         restAdmins.map((admin) => ({
