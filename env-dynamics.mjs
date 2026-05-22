@@ -19,28 +19,31 @@ const toBoolean = (val) => {
 export const ipfsMode = toBoolean(process.env.IPFS_MODE);
 
 /** @type string */
-export const selfOrigin = process.env.SELF_ORIGIN || 'https://vaults.lido.fi';
+export const selfOrigin =
+  process.env.SELF_ORIGIN || 'https://stvaults.luganodes.com';
 // Fix in the build time (build time don't have env vars)
 
 /** @type string */
-export const rootOrigin = process.env.ROOT_ORIGIN || 'https://lido.fi';
+export const rootOrigin = process.env.ROOT_ORIGIN || 'https://luganodes.com';
 // Fix in the build time (build time don't have env vars)
 
 /** @type string */
-export const docsOrigin = process.env.DOCS_ORIGIN || 'https://docs.lido.fi';
+export const docsOrigin =
+  process.env.DOCS_ORIGIN || 'https://docs.luganodes.com';
 // Fix in the build time (build time don't have env vars)
 
 /** @type string */
-export const helpOrigin = process.env.HELP_ORIGIN || 'https://help.lido.fi';
+export const helpOrigin = process.env.HELP_ORIGIN || 'https://luganodes.com';
 // Fix in the build time (build time don't have env vars)
 
 /** @type string */
 export const researchOrigin =
-  process.env.RESEARCH_ORIGIN || 'https://research.lido.fi';
+  process.env.RESEARCH_ORIGIN || 'https://luganodes.com/blog';
 // Fix in the build time (build time don't have env vars)
 
 /** @type string */
-export const blogOrigin = process.env.BLOG_ORIGIN || 'https://blog.lido.fi';
+export const blogOrigin =
+  process.env.BLOG_ORIGIN || 'https://luganodes.com/blog';
 // Fix in the build time (build time don't have env vars)
 
 // Keep fallback as in 'config/get-secret-config.ts'
