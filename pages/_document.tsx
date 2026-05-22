@@ -60,7 +60,7 @@ export default class MyDocument extends Document {
 
   get metaPreviewImgUrl(): string {
     const origin = config.ipfsMode
-      ? 'https://stvaults.lido.fi'
+      ? 'https://stvaults.luganodes.com'
       : config.selfOrigin;
     return `${origin}/lido-preview.jpg`;
   }
