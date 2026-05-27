@@ -9,9 +9,8 @@ export const CookieLess = memo(() => {
   return (
     <CookieWrapper>
       <CookieText size="xxs" color="secondary">
-        Your privacy matters. We use cookieless analytics and collect only
-        anonymized data for improvements. Cookies are used for functionality
-        only. For more info read{' '}
+        Your privacy matters. We do not use analytics or tracking. Cookies are
+        used for functionality only. For more info read{' '}
         <Link
           target="_blank"
           href={PRIVACY_POLICY_URL}
