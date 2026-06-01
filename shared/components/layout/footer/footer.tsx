@@ -1,7 +1,10 @@
 import { FC } from 'react';
 import {
+  GPL3_LICENSE_URL,
   PRIVACY_POLICY_URL,
+  SOURCE_CODE_URL,
   TERMS_OF_SERVICE_URL,
+  UPSTREAM_SOURCE_URL,
 } from 'consts/external-links';
 
 import { FooterStyle, FooterLink, FooterDivider, LinkDivider } from './styles';
@@ -39,12 +42,36 @@ export const Footer: FC = () => {
         Terms of Use
       </FooterLink>
       <LinkDivider />
+      <FooterLink data-testid="privacyNotice" href={PRIVACY_POLICY_URL}>
+        Privacy Notice
+      </FooterLink>
+      <LinkDivider />
       <FooterLink
-        data-testid="privacyNotice"
-        href={PRIVACY_POLICY_URL}
+        data-testid="sourceCodeLink"
+        href={SOURCE_CODE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Source code (GPL-3)
+      </FooterLink>
+      <LinkDivider />
+      <FooterLink
+        data-testid="gplLicenseLink"
+        href={GPL3_LICENSE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GPL-3.0 license
+      </FooterLink>
+      <LinkDivider />
+      <FooterLink
+        data-testid="modifiedFromLink"
+        href={UPSTREAM_SOURCE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         $marginRight="auto"
       >
-        Privacy Notice
+        Modified from Lido stVaults Widget
       </FooterLink>
       <LinkToIpfs />
       {/* <Version data-testid="appVersion" href={link}>
