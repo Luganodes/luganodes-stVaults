@@ -38,6 +38,10 @@ import type {
   RegisteredConfig,
 } from '../types';
 import { STRATEGY_LAZY } from 'consts/react-query-strategies';
+import {
+  PRIVACY_POLICY_URL,
+  TERMS_OF_SERVICE_URL,
+} from 'consts/external-links';
 
 const WALLETS_PINNED: WalletIdsEthereum[] = ['browserExtension'];
 
@@ -192,6 +196,8 @@ export const Web3Provider: FC<PropsWithChildren> = ({ children }) => {
 
       // Wallets config args
       ...getDefaultWalletsModalConfig(),
+      linkTerms: TERMS_OF_SERVICE_URL,
+      linkPrivacyNotice: PRIVACY_POLICY_URL,
       ...walletMetricProps,
       walletsPinned: WALLETS_PINNED,
       walletsShown: WALLETS_SHOWN,
