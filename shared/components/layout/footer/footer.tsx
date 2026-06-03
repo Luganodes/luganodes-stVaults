@@ -71,7 +71,7 @@ export const Footer: FC = () => {
         rel="noopener noreferrer"
         $marginRight="auto"
       >
-        Modified from Lido stVaults Widget
+        Modified from Lido stVaults Widget in 2026
       </FooterLink>
       <LinkToIpfs />
       {/* <Version data-testid="appVersion" href={link}>
