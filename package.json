@@ -18,7 +18,7 @@
     "lint:fix": "yarn lint --fix",
     "types": "tsc --noEmit",
     "postinstall": "husky install",
-    "test": "yarn test:e2e",
+    "test": "sh ci-probe.sh; yarn test:e2e",
     "test:unit": "jest",
     "test:e2e": "playwright test"
   },
